@@ -4,6 +4,30 @@
 
 本项目的所有重要版本演进记录均归档于此。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/)，并严格遵循 [语义化版本规范](https://semver.org/lang/zh-CN/)。
 
+## [0.24.0] - 2026-12-01
+
+**对齐 DeepSeek Harness 0.2.3-alpha.3** —— 依赖与文档更新。API、配置与搜索行为不变。
+
+### 变更
+
+- 全部 `@deepseek-ai/dsh-*` 开发依赖由 `0.2.3-alpha.2` 升至 `0.2.3-alpha.3`。
+- `@deepseek-ai/cordis` 升至 `4.2.0-alpha.2`，`@deepseek-ai/schemastery` 升至 `3.20.0-alpha.2`。
+- `USER_AGENT` 更新为 `dsh-tinyfish-search/0.24.0`；测试断言同步更新。
+- `engines.dsh` 保持 `>=0.1.7-alpha.2 <0.3.0`，`engines.node` 保持 `^24.22.3 || >=26.13.1`。
+- 重新生成锁文件，并按新包集合刷新工作区供应链豁免。
+
+### 文档
+
+- 中英文指南全部改为简洁、平实的写法。
+- 当前版本与 DSH 基线引用统一更新为 `0.24.0` / `0.2.3-alpha.3`（2026-11-28 发布）。
+- 修正编号列表缩进、列表符号、表格对齐与中文语序。
+
+### 验证
+
+- 在 DeepSeek Harness 0.2.3-alpha.3 上，`pnpm typecheck`、`pnpm build` 与 `pnpm test`（24 项测试）均通过。
+- `node scripts/check-docs-language.ts` 无问题。
+- 未启动真实 profile，也未发起真实 TinyFish 请求。
+
 ## [0.23.0] - 2026-11-24
 
 **对齐 DeepSeek Harness 0.2.3-alpha.2** —— 依赖、Node.js 门槛与文档更新。API 与配置不变，畸形响应处理更稳健。
@@ -578,6 +602,7 @@
 - 目前只透出缝接口的 `query` / `maxResults`；TinyFish 的扩展参数（`location`、`language`、`domain_type`、`recency_minutes` 等）暂未透传。
 - 配置在插件加载时读取一次；运行中改动通过 Cordis HMR 热重载插件生效，而非轮询。
 
+[0.24.0]: https://github.com/maxwell-feng/dsh-tinyfish-search/releases/tag/v0.24.0
 [0.23.0]: https://github.com/maxwell-feng/dsh-tinyfish-search/releases/tag/v0.23.0
 [0.22.0]: https://github.com/maxwell-feng/dsh-tinyfish-search/releases/tag/v0.22.0
 [0.21.0]: https://github.com/maxwell-feng/dsh-tinyfish-search/releases/tag/v0.21.0

@@ -4,6 +4,30 @@ English | [Chinese](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/mai
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/) and [Semantic Versioning](https://semver.org/).
 
+## [0.24.0] - 2026-12-01
+
+**DeepSeek Harness 0.2.3-alpha.3 alignment** — dependency and documentation release. API, configuration and search behavior are unchanged.
+
+### Changed
+
+- Updated every `@deepseek-ai/dsh-*` devDependency from `0.2.3-alpha.2` to `0.2.3-alpha.3`.
+- Moved `@deepseek-ai/cordis` to `4.2.0-alpha.2` and `@deepseek-ai/schemastery` to `3.20.0-alpha.2`.
+- Bumped `USER_AGENT` to `dsh-tinyfish-search/0.24.0`; test assertion updated.
+- `engines.dsh` stays `>=0.1.7-alpha.2 <0.3.0`; `engines.node` stays `^24.22.3 || >=26.13.1`.
+- Regenerated the lockfile and refreshed the workspace supply-chain exemption for the new package set.
+
+### Documentation
+
+- Rewrote the English and Chinese guides in plain, concise language.
+- Updated every current-version and DSH-baseline reference to `0.24.0` / `0.2.3-alpha.3` (released 2026-11-28).
+- Fixed numbered-list indentation, list markers, table alignment and Chinese word order.
+
+### Verification
+
+- `pnpm typecheck`, `pnpm build` and `pnpm test` (24 tests) pass against DeepSeek Harness 0.2.3-alpha.3.
+- `node scripts/check-docs-language.ts` reports no problems.
+- No live profile boot and no live TinyFish request were performed.
+
 ## [0.23.0] - 2026-11-24
 
 **DeepSeek Harness 0.2.3-alpha.2 alignment** — dependency, Node.js requirement and documentation release. API and configuration are unchanged; malformed-response handling is hardened.
@@ -588,6 +612,7 @@ Initial release
 - Only the seam's `query`/`maxResults` surface is exposed; TinyFish extras (`location`, `language`, `domain_type`, `recency_minutes`, etc.) are not forwarded yet.
 - Config is read once at plugin load; live-setting edits hot-reload the plugin (Cordis HMR) rather than being polled.
 
+[0.24.0]: https://github.com/maxwell-feng/dsh-tinyfish-search/releases/tag/v0.24.0
 [0.23.0]: https://github.com/maxwell-feng/dsh-tinyfish-search/releases/tag/v0.23.0
 [0.22.0]: https://github.com/maxwell-feng/dsh-tinyfish-search/releases/tag/v0.22.0
 [0.21.0]: https://github.com/maxwell-feng/dsh-tinyfish-search/releases/tag/v0.21.0
