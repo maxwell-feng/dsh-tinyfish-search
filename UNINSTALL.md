@@ -2,7 +2,7 @@
 
 English | [Chinese](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/main/UNINSTALL.zh.md)
 
-Current plugin version: `0.23.0`. Build baseline: DeepSeek Harness `0.2.3-alpha.2`; Node.js `^24.22.3 || >=26.13.1`.
+Current plugin version: `0.24.0`. Build baseline: DeepSeek Harness `0.2.3-alpha.3` (2026-11-28); Node.js `^24.22.3 || >=26.13.1`.
 
 ## Remove the plugin bundle
 
@@ -44,5 +44,5 @@ dsh web
 
 - `dsh-tinyfish-search` is gone from the **Plugins** page.
 - `dsh --profile web --dump-config | grep tinyfish` prints nothing.
-- A preset with its own `tool-web` row keeps `web_search`, falling back to the harness's selection: `deepseek-official` (legacy Messages search) on DeepSeek routes and `deepseek-search-api` elsewhere since 0.2.2-rc.5; `deepseek-search-api` on 0.2.2-rc.2–rc.4; `deepseek-official` earlier; none if no provider is installed.
-- A preset relying on this bundle's host-level `tool-web` row (e.g. `minimal`) loses `web_search` until `tool-web` is restored.
+- A preset with its own `tool-web` row keeps `web_search`, falling back to the host's selection: `deepseek-official` (legacy Messages search) on DeepSeek routes and `deepseek-search-api` elsewhere since 0.2.2-rc.5; `deepseek-search-api` on 0.2.2-rc.2–rc.4; `deepseek-official` earlier; none if no provider is installed.
+- A preset that relies on this bundle's host-level `tool-web` row (for example `minimal`) loses `web_search` until `tool-web` is restored.
