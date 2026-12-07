@@ -54,7 +54,7 @@ Each search uses the first non-empty source in this order:
 3. The launch environment: `launchEnvironmentOf(ctx).get(apiKeyEnv)`.
 4. `process.env[apiKeyEnv]`, for standalone use outside the host.
 
-A provider with a resolver counts as `available` before a key is stored. A missing key surfaces at search time as `WEB_PROVIDER_CREDENTIAL_MISSING` and names the configured variable. See the [Usage Guide](USAGE.md) error table.
+A provider with a resolver counts as `available` before a key is stored. A missing key surfaces at search time as `WEB_PROVIDER_CREDENTIAL_MISSING` and names the configured variable. See the [README](../README.md#result-and-errors) error table.
 
 ## Readiness (`ready()`)
 

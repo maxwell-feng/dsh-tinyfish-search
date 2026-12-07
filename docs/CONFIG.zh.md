@@ -54,7 +54,7 @@ $env:TINYFISH_API_KEY = "sk-tinyfish-your-api-key"
 3. 启动环境：`launchEnvironmentOf(ctx).get(apiKeyEnv)`。
 4. `process.env[apiKeyEnv]`，用于宿主之外的独立运行。
 
-只要提供方带有解析器，即使尚未保存密钥，`available` 也为真。缺少密钥会在搜索阶段报 `WEB_PROVIDER_CREDENTIAL_MISSING`，并指出所配置的变量名。错误表见[使用指南](USAGE.zh.md)。
+只要提供方带有解析器，即使尚未保存密钥，`available` 也为真。缺少密钥会在搜索阶段报 `WEB_PROVIDER_CREDENTIAL_MISSING`，并指出所配置的变量名。错误表见 [README](../README.zh.md#结果与错误)。
 
 ## 就绪判定（`ready()`）
 

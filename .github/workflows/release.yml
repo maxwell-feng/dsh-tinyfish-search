@@ -1,8 +1,7 @@
 name: Release
 
-# Creates the GitHub release for a version tag. The release body always carries
-# both languages: the English notes from docs/RELEASE.md followed by the Chinese
-# notes from docs/RELEASE.zh.md, each a complete document of its own.
+# Creates the GitHub release for a version tag. The release body carries both
+# languages; each side is the newest entry in docs/CHANGELOG.md / CHANGELOG.zh.md.
 #
 # The npm side of a tag is handled separately by publish.yml.
 
@@ -25,10 +24,12 @@ jobs:
         run: echo "tag=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
       - name: Compose the bilingual release body
         run: |
+          tag="${GITHUB_REF#refs/tags/}"
           {
-            cat docs/RELEASE.md
+            printf '# Release notes — %s\n\n' "$tag"
+            awk '/^## \[/{n++} n==1{print} n==2{exit}' docs/CHANGELOG.md
             printf '\n---\n\n'
-            cat docs/RELEASE.zh.md
+            awk '/^## \[/{n++} n==1{print} n==2{exit}' docs/CHANGELOG.zh.md
           } > "$RUNNER_TEMP/release-body.md"
       - name: Create release
         uses: softprops/action-gh-release@v2
