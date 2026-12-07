@@ -1,6 +1,6 @@
 # 使用指南
 
-[英文](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/main/USAGE.md) | 中文
+[英文](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/main/docs/USAGE.md) | 中文
 
 当前插件版本：`0.25.0`。构建基线：DSH `0.2.3-alpha.4`（2026-12-05）；Node.js `^24.22.3 || >=26.13.1`。
 

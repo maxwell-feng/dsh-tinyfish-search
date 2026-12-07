@@ -1,6 +1,6 @@
 # Install Guide
 
-English | [Chinese](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/main/INSTALL.zh.md)
+English | [Chinese](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/main/docs/INSTALL.zh.md)
 
 ## Requirements
 
@@ -9,7 +9,7 @@ English | [Chinese](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/mai
 - A [TinyFish API key](https://agent.tinyfish.ai/api-keys). Search is free regardless of wallet balance.
 - pnpm `>=10` for git and source-checkout installs. Both install methods build `lib/` through the `prepare` script.
 
-DSH checks `engines.dsh` before loading the row. A host outside the range is refused with the exact requirement; `dsh plugin --profile <name> allow-version` can exempt a specific pair. See [Requirements](README.md#requirements).
+DSH checks `engines.dsh` before loading the row. A host outside the range is refused with the exact requirement; `dsh plugin --profile <name> allow-version` can exempt a specific pair. See [Requirements](../README.md#requirements).
 
 ## Install from npm
 

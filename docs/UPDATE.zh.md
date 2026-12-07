@@ -1,6 +1,6 @@
 # 更新指南
 
-[英文](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/main/UPDATE.md) | 中文
+[英文](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/main/docs/UPDATE.md) | 中文
 
 当前版本：`0.25.0`。构建基线：DSH `0.2.3-alpha.4`（2026-12-05）；Node.js `^24.22.3 || >=26.13.1`。
 
@@ -50,4 +50,4 @@ dsh plugin --profile web add dsh-tinyfish-search@0.24.0
 
 ## 插件无法加载时
 
-先检查 `dsh --profile web --dump-config | grep tinyfish`。`engines.dsh` 区间外的行会在加载时被拒绝，并显示具体缺少的要求；`allow-version` 可以为指定的版本组合豁免。见[环境要求](README.zh.md#环境要求)。
+先检查 `dsh --profile web --dump-config | grep tinyfish`。`engines.dsh` 区间外的行会在加载时被拒绝，并显示具体缺少的要求；`allow-version` 可以为指定的版本组合豁免。见[环境要求](../README.zh.md#环境要求)。

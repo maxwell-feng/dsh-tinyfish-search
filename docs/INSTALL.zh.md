@@ -1,6 +1,6 @@
 # 安装指南
 
-[英文](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/main/INSTALL.md) | 中文
+[英文](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/main/docs/INSTALL.md) | 中文
 
 ## 环境要求
 
@@ -9,7 +9,7 @@
 - 一个 [TinyFish API key](https://agent.tinyfish.ai/api-keys)。搜索不依赖钱包余额，余额为零也可使用。
 - 从 git 或源码目录安装时需要 pnpm `>=10`。两种方式都会通过 `prepare` 脚本构建 `lib/`。
 
-DSH 在加载插件行之前检查 `engines.dsh`。区间外的宿主会被拒绝，并给出确切的版本要求；`dsh plugin --profile <name> allow-version` 可以为指定的版本组合豁免。见[环境要求](README.zh.md#环境要求)。
+DSH 在加载插件行之前检查 `engines.dsh`。区间外的宿主会被拒绝，并给出确切的版本要求；`dsh plugin --profile <name> allow-version` 可以为指定的版本组合豁免。见[环境要求](../README.zh.md#环境要求)。
 
 ## 从 npm 安装
 

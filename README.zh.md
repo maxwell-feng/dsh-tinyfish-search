@@ -51,7 +51,7 @@ Windows PowerShell 可用 `setx TINYFISH_API_KEY "your_api_key_here"` 在新终�
 
 ## 指南
 
-[安装](INSTALL.zh.md) · [配置](CONFIG.zh.md) · [使用](USAGE.zh.md) · [更新](UPDATE.zh.md) · [卸载](UNINSTALL.zh.md) · [更新日志](CHANGELOG.zh.md)。每篇指南都有英文版。
+[安装](docs/INSTALL.zh.md) · [配置](docs/CONFIG.zh.md) · [使用](docs/USAGE.zh.md) · [更新](docs/UPDATE.zh.md) · [卸载](docs/UNINSTALL.zh.md) · [更新日志](docs/CHANGELOG.zh.md)。每篇指南都有英文版。
 
 ## 开发
 
