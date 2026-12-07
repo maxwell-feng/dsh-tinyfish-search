@@ -4,6 +4,30 @@
 
 本项目的所有重要版本演进记录均归档于此。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/)，并严格遵循 [语义化版本规范](https://semver.org/lang/zh-CN/)。
 
+## [0.25.0] - 2026-12-07
+
+**对齐 DeepSeek Harness 0.2.3-alpha.4**：依赖与文档更新，API、配置与搜索行为不变。
+
+### 变更
+
+- 全部 `@deepseek-ai/dsh-*` 开发依赖由 `0.2.3-alpha.3` 升至 `0.2.3-alpha.4`。
+- `@deepseek-ai/cordis` 升至 `4.2.0-alpha.3`，`@deepseek-ai/schemastery` 升至 `3.20.0-alpha.3`。
+- `USER_AGENT` 更新为 `dsh-tinyfish-search/0.25.0`，测试断言同步更新。
+- `engines.dsh` 保持 `>=0.1.7-alpha.2 <0.3.0`，`engines.node` 保持 `^24.22.3 || >=26.13.1`。
+- 重新生成锁文件，并按新包集合刷新工作区供应链豁免。
+
+### 文档
+
+- 当前版本与 DSH 基线引用统一更新为 `0.25.0` / `0.2.3-alpha.4`。
+- 中英文指南改用平实、简洁的写法。
+- 修正卸载指南中的提供方回退列表顺序。
+
+### 验证
+
+- 在 DeepSeek Harness 0.2.3-alpha.4 上，`pnpm typecheck`、`pnpm build` 与 `pnpm test`（24 项测试）均通过。
+- `node scripts/check-docs-language.ts` 无问题。
+- 未启动真实 profile，也未发起真实 TinyFish 请求。
+
 ## [0.24.0] - 2026-12-01
 
 **对齐 DeepSeek Harness 0.2.3-alpha.3** —— 依赖与文档更新。API、配置与搜索行为不变。
@@ -138,7 +162,7 @@
 
 **修复**
 
-- **一条陈旧的 `@deepseek-ai/cosmokit` override 与 cordis 的声明相冲突。** `pnpm-workspace.yaml` 自 2026-08-30 首版起就带着 `overrides: '@deepseek-ai/cosmokit': 1.8.7-alpha.1`。cordis `4.1.0` 声明要求 `@deepseek-ai/cosmokit: ~1.9.0`，因此这条 override 把依赖树强行钉在声明所排除的版本上——依赖声明与实际解析不一致。0.19.0 删除了该 override，锁文件现按 cordis 的声明解析 cosmokit `1.9.0`。cosmokit `1.8.7-alpha.1` 与 `1.9.0` 除各自的 `package.json` 外字节完全相同，这正是历史上从未引发运行时故障的原因；该不一致是潜在缺陷而非无害差异，本次升级予以修正。
+- **一条陈旧的 `@deepseek-ai/cosmokit` override 与 cordis 的声明相冲突。** `pnpm-workspace.yaml` 自 2026-08-30 首版起就带着 `overrides: '@deepseek-ai/cosmokit': 1.8.7-alpha.1`。cordis `4.1.0` 声明要求 `@deepseek-ai/cosmokit: ~1.9.0`，因此这条 override 把依赖树强行钉在声明所排除的版本上——依赖声明与实际解析不一致。0.19.0 删除了该 override，锁文件现按 cordis 的声明解析 cosmokit `1.9.0`。cosmokit `1.8.7-alpha.1` 与 `1.9.0` 除各自的 `package.json` 外字节完全相同，这正是历史上从未引发运行时故障的原因；该不一致是潜在缺陷，不能视为无害差异，本次升级予以修正。
 
 **文档**
 
@@ -175,7 +199,7 @@
 
 **新增**
 
-- **`WebSearchProvider.ready()`。** DeepSeek Harness 0.2.2-alpha.2 为两套 web 提供方契约各新增了一个可选的 `ready(llmProvider): Promise<boolean>`；`dsh-tool-web` 把它当作激活条件，在声明或派发 `web_search` 之前读取它。`tinyfish` 提供方现已实现该成员：只在本地检查配置，绝不发起网络请求。存在 `apiKey` 字面量，或 `resolveApiKey` 能解出非空值，即为就绪；其余情况——包括凭据存储读取失败——均为未就绪。TinyFish 对所有模型路由使用同一把密钥，因此路由标识从不会改变答案，该参数仅为符合契约而接收。用户可见的行为变化：没有可用凭据时，模型侧不再出现 `web_search` 工具，而不是先出现该工具、再让每次调用都以 `WEB_PROVIDER_CREDENTIAL_MISSING` 失败。
+- **`WebSearchProvider.ready()`。** DeepSeek Harness 0.2.2-alpha.2 为两套 web 提供方契约各新增了一个可选的 `ready(llmProvider): Promise<boolean>`；`dsh-tool-web` 把它当作激活条件，在声明或派发 `web_search` 之前读取它。`tinyfish` 提供方现已实现该成员：只在本地检查配置，绝不发起网络请求。存在 `apiKey` 字面量，或 `resolveApiKey` 能解出非空值，即为就绪；其余情况（包括凭据存储读取失败）均为未就绪。TinyFish 对所有模型路由使用同一密钥，因此路由标识从不会改变答案，该参数仅为满足契约而接收。用户可见的行为变化：没有可用凭据时，模型侧不再出现 `web_search` 工具，而不是先出现该工具、再让每次调用都以 `WEB_PROVIDER_CREDENTIAL_MISSING` 失败。
 - **两项单元测试**覆盖就绪判定：其一断言字面密钥、解析函数、空解析与解析抛错四种情形，且桩替换的 `fetch` 一旦被调用就会让测试失败；其二断言挂载后的插件所注册的提供方仅凭配置即可回答 `ready()`，分别覆盖有、无凭据缝两种情况。
 
 **变更**
@@ -507,7 +531,7 @@
 
 **变更**
 
-- **为 `tool-web` 重启用行补充作用范围说明。** bundle 补丁有意重启用宿主层 `tool-web` 行（`@deepseek-ai/dsh-web-app` 自带该行禁用），因此 `web_search` / `web_fetch` 对组合了本 bundle 的 profile 上的**每一个** agent 预设可见——包括原本不带 web 工具的预设（如 `minimal`）。自带 `tool-web` 行的预设仍会以自己的注册为它的 agent 遮蔽这个全局注册。README 与补丁头注释现说明该作用范围，以及改为单预设限定的方法（在 profile 的 `cordis.patch.yml` 中覆盖/移除 `tool-web` 行，并把 `tool-web` 加入该预设的 agent 组合）。行的行为本身与 0.2.1 一致。
+- **为 `tool-web` 重新启用行补充作用范围说明。** bundle 补丁有意重新启用宿主层 `tool-web` 行（`@deepseek-ai/dsh-web-app` 自带该行禁用），因此 `web_search` / `web_fetch` 对组合了本 bundle 的 profile 上的**每一个** agent 预设可见——包括原本不带 web 工具的预设（如 `minimal`）。自带 `tool-web` 行的预设仍会以自己的注册为它的 agent 遮蔽这个全局注册。README 与补丁头注释现说明该作用范围，以及改为单预设限定的方法（在 profile 的 `cordis.patch.yml` 中覆盖/移除 `tool-web` 行，并把 `tool-web` 加入该预设的 agent 组合）。行的行为本身与 0.2.1 一致。
 - **新增可选配置字段 `location` 与 `language`**，作为 `location` / `language` 查询参数转发给 TinyFish Search API（地区定位 / 搜索语言）。留空或未设置时不发送，默认请求线格式与 0.2.1 完全一致。两者均渲染在设置卡片上，并与其他字段一样支持设置热更新。
 - **必需 peer 依赖声明回归诚实。** `@deepseek-ai/dsh-credentials` 与 `@deepseek-ai/dsh-launch-environment` 在模块加载时即被无条件导入，因此不再声明为 `optional`（可选 peer 解析失败同样会让 import 崩溃，原声明名不副实）。两者 peer 区间现为 `>=0.1.2-alpha.4`；`@deepseek-ai/dsh-web` 放宽为 `>=0.1.2-alpha.2`。所有 `dsh` profile 均已内置这三个包。
 
@@ -527,7 +551,7 @@
 ## [0.2.0] - 2026-09-03
 
 ### 修复
-- **修复：`tool-web` 重启用行现在显式清除 `disabled`（`disabled: false`）。** loader 的按 id 补丁合并是**按键生效**的：仅带 `config` 的行会重述配置但保留 `@deepseek-ai/dsh-web-app` bundle 自带的 `disabled: true`，因此 0.1.9 的重启用行依然让 `web_search` 处于未注册状态。已用 `dsh --profile web --dump-config` 验证：组合后的 `tool-web` 行现为 `disabled: false`，模型可见的 `web_search` / `web_fetch` 工具正常挂载。
+- **修复：`tool-web` 重新启用行现在显式清除 `disabled`（`disabled: false`）。** loader 的按 id 补丁合并是**按键生效**的：仅带 `config` 的行会重述配置但保留 `@deepseek-ai/dsh-web-app` bundle 自带的 `disabled: true`，因此 0.1.9 的重新启用行依然让 `web_search` 处于未注册状态。已用 `dsh --profile web --dump-config` 验证：组合后的 `tool-web` 行现为 `disabled: false`，模型可见的 `web_search` / `web_fetch` 工具正常挂载。
 
 ## [0.1.9] - 2026-09-03
 
@@ -583,7 +607,7 @@
 ## [0.1.1] - 2026-08-30
 
 **修复**
-- **修复了插件不生效的问题**：`dsh-base` 把 `web` 行的 `searchProvider` 钉死为 `deepseek-official`，因此仅仅注册 `tinyfish` provider 时，内置 `web_search` 仍走 DeepSeek 后端（用非 DeepSeek 密钥调用即报 “DeepSeek API error (HTTP 404)”）。按 harness 的层规则，bundle patch 现在按 id 覆盖 `web` 行（`searchProvider: tinyfish`，并完整重述 `fetchProvider: http`）——安装插件即自动将内置 `web_search` 切换到 TinyFish。更后层（profile / home `cordis.patch.yml` / `--patch`)仍可按 id 覆盖。
+- **修复了插件不生效的问题**：`dsh-base` 把 `web` 行的 `searchProvider` 钉死为 `deepseek-official`，因此仅仅注册 `tinyfish` provider 时，内置 `web_search` 仍走 DeepSeek 后端（用非 DeepSeek 密钥调用即报 “DeepSeek API error (HTTP 404)”）。按 harness 的层规则，bundle patch 现在按 id 覆盖 `web` 行（`searchProvider: tinyfish`，并完整重述 `fetchProvider: http`）——安装插件即自动将内置 `web_search` 切换到 TinyFish。更后层（profile / home `cordis.patch.yml` / `--patch`）仍可按 id 覆盖。
 - 新增回归测试，断言 bundle patch 携带了 `web` 行覆盖。
 
 ## [0.1.0] - 2026-08-27
@@ -602,6 +626,7 @@
 - 目前只透出缝接口的 `query` / `maxResults`；TinyFish 的扩展参数（`location`、`language`、`domain_type`、`recency_minutes` 等）暂未透传。
 - 配置在插件加载时读取一次；运行中改动通过 Cordis HMR 热重载插件生效，而非轮询。
 
+[0.25.0]: https://github.com/maxwell-feng/dsh-tinyfish-search/releases/tag/v0.25.0
 [0.24.0]: https://github.com/maxwell-feng/dsh-tinyfish-search/releases/tag/v0.24.0
 [0.23.0]: https://github.com/maxwell-feng/dsh-tinyfish-search/releases/tag/v0.23.0
 [0.22.0]: https://github.com/maxwell-feng/dsh-tinyfish-search/releases/tag/v0.22.0

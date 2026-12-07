@@ -4,6 +4,30 @@ English | [Chinese](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/mai
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/) and [Semantic Versioning](https://semver.org/).
 
+## [0.25.0] - 2026-12-07
+
+**DeepSeek Harness 0.2.3-alpha.4 alignment** — dependency and documentation release. API, configuration and search behavior are unchanged.
+
+### Changed
+
+- Updated every `@deepseek-ai/dsh-*` devDependency from `0.2.3-alpha.3` to `0.2.3-alpha.4`.
+- Moved `@deepseek-ai/cordis` to `4.2.0-alpha.3` and `@deepseek-ai/schemastery` to `3.20.0-alpha.3`.
+- Bumped `USER_AGENT` to `dsh-tinyfish-search/0.25.0`; test assertion updated.
+- Kept `engines.dsh` at `>=0.1.7-alpha.2 <0.3.0` and `engines.node` at `^24.22.3 || >=26.13.1`.
+- Regenerated the lockfile and refreshed the workspace supply-chain exemptions.
+
+### Documentation
+
+- Updated every current-version and DSH-baseline reference to `0.25.0` / `0.2.3-alpha.4`.
+- Rewrote both language editions in plain, concise language.
+- Fixed the provider fallback list in the uninstall guide to follow version order.
+
+### Verification
+
+- `pnpm typecheck`, `pnpm build` and `pnpm test` (24 tests) pass against DeepSeek Harness 0.2.3-alpha.4.
+- `node scripts/check-docs-language.ts` reports no problems.
+- No live profile boot and no live TinyFish request were performed.
+
 ## [0.24.0] - 2026-12-01
 
 **DeepSeek Harness 0.2.3-alpha.3 alignment** — dependency and documentation release. API, configuration and search behavior are unchanged.
@@ -188,7 +212,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 **Deliberately not done**
 
-- **No `summary` or `content` pass-through.** The seam gained an optional `WebSearchSource.summary` and already carried an optional `WebSearchResult.content`, but both are optional precisely because not every provider returns them, and the upstream contract says an adapter must not invent them. The TinyFish Search API returns `position`, `site_name`, `title`, `url`, `snippet`, `date` and, for other `domain_type` values, a few type-specific extras — no long-form summary and no generated answer — and `src/types.ts` carries no such field. Nothing is mapped, so the seam is not made to lie.
+- **No `summary` or `content` pass-through.** The seam gained an optional `WebSearchSource.summary` and already carried an optional `WebSearchResult.content`, but both are optional precisely because not every provider returns them, and the upstream contract says an adapter must not invent them. The TinyFish Search API returns `position`, `site_name`, `title`, `url`, `snippet`, `date` and, for other `domain_type` values, a few type-specific extras — no long-form summary and no generated answer — and `src/types.ts` carries no such field. No mapping is added, so the adapter never returns fields the upstream does not provide.
 
 **Documentation**
 
@@ -612,6 +636,7 @@ Initial release
 - Only the seam's `query`/`maxResults` surface is exposed; TinyFish extras (`location`, `language`, `domain_type`, `recency_minutes`, etc.) are not forwarded yet.
 - Config is read once at plugin load; live-setting edits hot-reload the plugin (Cordis HMR) rather than being polled.
 
+[0.25.0]: https://github.com/maxwell-feng/dsh-tinyfish-search/releases/tag/v0.25.0
 [0.24.0]: https://github.com/maxwell-feng/dsh-tinyfish-search/releases/tag/v0.24.0
 [0.23.0]: https://github.com/maxwell-feng/dsh-tinyfish-search/releases/tag/v0.23.0
 [0.22.0]: https://github.com/maxwell-feng/dsh-tinyfish-search/releases/tag/v0.22.0

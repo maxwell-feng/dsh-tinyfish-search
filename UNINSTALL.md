@@ -2,7 +2,7 @@
 
 English | [Chinese](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/main/UNINSTALL.zh.md)
 
-Current plugin version: `0.24.0`. Build baseline: DeepSeek Harness `0.2.3-alpha.3` (2026-11-28); Node.js `^24.22.3 || >=26.13.1`.
+Current plugin version: `0.25.0`. Build baseline: DSH `0.2.3-alpha.4` (2026-12-05); Node.js `^24.22.3 || >=26.13.1`.
 
 ## Remove the plugin bundle
 
@@ -10,7 +10,7 @@ Current plugin version: `0.24.0`. Build baseline: DeepSeek Harness `0.2.3-alpha.
 dsh plugin --profile web remove dsh-tinyfish-search
 ```
 
-This removes the package and its bundle layer from `dsh.profile.bundles`; `--profile <name>` goes before `remove`.
+This removes the package and its bundle layer from `dsh.profile.bundles`. `--profile <name>` goes before `remove`.
 
 ## Clean up custom configuration (optional)
 
@@ -42,7 +42,11 @@ Restart the profile:
 dsh web
 ```
 
-- `dsh-tinyfish-search` is gone from the **Plugins** page.
+- `dsh-tinyfish-search` no longer appears on the **Plugins** page.
 - `dsh --profile web --dump-config | grep tinyfish` prints nothing.
-- A preset with its own `tool-web` row keeps `web_search`, falling back to the host's selection: `deepseek-official` (legacy Messages search) on DeepSeek routes and `deepseek-search-api` elsewhere since 0.2.2-rc.5; `deepseek-search-api` on 0.2.2-rc.2–rc.4; `deepseek-official` earlier; none if no provider is installed.
-- A preset that relies on this bundle's host-level `tool-web` row (for example `minimal`) loses `web_search` until `tool-web` is restored.
+- A preset with its own `tool-web` row keeps `web_search` and falls back to the host's own search provider selection:
+  - DSH before 0.2.2-rc.2: `deepseek-official`.
+  - DSH 0.2.2-rc.2 through 0.2.2-rc.4: `deepseek-search-api`.
+  - DSH 0.2.2-rc.5 and later: `deepseek-official` (legacy Messages search) on DeepSeek routes and `deepseek-search-api` elsewhere.
+  If no other provider is installed, no search provider is available.
+- A preset that relies on this bundle's host-level `tool-web` row, such as `minimal`, loses `web_search` until `tool-web` is restored.
