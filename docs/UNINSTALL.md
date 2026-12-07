@@ -1,6 +1,6 @@
 # Uninstall Guide
 
-English | [Chinese](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/main/UNINSTALL.zh.md)
+English | [Chinese](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/main/docs/UNINSTALL.zh.md)
 
 Current plugin version: `0.25.0`. Build baseline: DSH `0.2.3-alpha.4` (2026-12-05); Node.js `^24.22.3 || >=26.13.1`.
 

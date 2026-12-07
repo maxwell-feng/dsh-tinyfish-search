@@ -51,7 +51,7 @@ In Windows PowerShell, use `setx TINYFISH_API_KEY "your_api_key_here"` for new t
 
 ## Guides
 
-[Install](INSTALL.md) · [Configuration](CONFIG.md) · [Usage](USAGE.md) · [Update](UPDATE.md) · [Uninstall](UNINSTALL.md) · [Changelog](CHANGELOG.md). Each guide has a Chinese edition.
+[Install](docs/INSTALL.md) · [Configuration](docs/CONFIG.md) · [Usage](docs/USAGE.md) · [Update](docs/UPDATE.md) · [Uninstall](docs/UNINSTALL.md) · [Changelog](docs/CHANGELOG.md). Each guide has a Chinese edition.
 
 ## Development
 

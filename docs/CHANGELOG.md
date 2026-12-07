@@ -1,6 +1,6 @@
 # Changelog
 
-English | [Chinese](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/main/CHANGELOG.zh.md)
+English | [Chinese](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/main/docs/CHANGELOG.zh.md)
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/) and [Semantic Versioning](https://semver.org/).
 

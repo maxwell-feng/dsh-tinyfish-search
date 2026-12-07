@@ -1,6 +1,6 @@
 # Update Guide
 
-English | [Chinese](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/main/UPDATE.zh.md)
+English | [Chinese](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/main/docs/UPDATE.zh.md)
 
 Current release: `0.25.0`. Build baseline: DSH `0.2.3-alpha.4` (2026-12-05); Node.js `^24.22.3 || >=26.13.1`.
 
@@ -50,4 +50,4 @@ Rollback leaves the configuration unchanged; restart the profile afterward.
 
 ## If the plugin does not load
 
-Check `dsh --profile web --dump-config | grep tinyfish` first. A row outside `engines.dsh` is refused at load with the exact requirement; `allow-version` can exempt a specific pair. See [Requirements](README.md#requirements).
+Check `dsh --profile web --dump-config | grep tinyfish` first. A row outside `engines.dsh` is refused at load with the exact requirement; `allow-version` can exempt a specific pair. See [Requirements](../README.md#requirements).
