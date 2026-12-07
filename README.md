@@ -49,9 +49,28 @@ export TINYFISH_API_KEY="your_api_key_here"
 
 In Windows PowerShell, use `setx TINYFISH_API_KEY "your_api_key_here"` for new terminals, or `$env:TINYFISH_API_KEY = "your_api_key_here"` for the current session. The other fields (`apiKey`, `apiKeyEnv`, `baseURL`, `location`, `language`) can be set in the profile `cordis.yml` or a patch layer.
 
+## Upgrade and uninstall
+
+```sh
+dsh plugin --profile web add dsh-tinyfish-search@latest   # upgrade
+dsh plugin --profile web remove dsh-tinyfish-search        # uninstall
+```
+
+Restart the profile after either command.
+
+## Result and errors
+
+`results[]` maps to `WebSearchSource`, deduplicated by URL and capped at `maxResults`. `date` and `publishedAt` both feed `publishedAt`; empty fields are omitted. TinyFish returns no long-form summary or generated answer, so `summary` and `content` stay empty.
+
+| Code | When | What to do |
+|---|---|---|
+| `WEB_PROVIDER_CREDENTIAL_MISSING` | No key from any source | Set `TINYFISH_API_KEY`, store the key through the credentials service, or set a literal `apiKey` |
+| `WEB_PROVIDER_ERROR` | HTTP error, or a response body that cannot be parsed | Check the key, endpoint and network |
+| `WEB_ABORTED` | The caller cancelled the search | Retry if still needed |
+
 ## Guides
 
-[Install](docs/INSTALL.md) · [Configuration](docs/CONFIG.md) · [Usage](docs/USAGE.md) · [Update](docs/UPDATE.md) · [Uninstall](docs/UNINSTALL.md) · [Changelog](docs/CHANGELOG.md). Each guide has a Chinese edition.
+[Configuration](docs/CONFIG.md) · [Changelog](docs/CHANGELOG.md). Both have a Chinese edition.
 
 ## Development
 

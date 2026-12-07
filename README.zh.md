@@ -49,9 +49,28 @@ export TINYFISH_API_KEY="your_api_key_here"
 
 Windows PowerShell 可用 `setx TINYFISH_API_KEY "your_api_key_here"` 在新终端中生效，或用 `$env:TINYFISH_API_KEY = "your_api_key_here"` 只对当前会话生效。其他字段（`apiKey`、`apiKeyEnv`、`baseURL`、`location`、`language`）可在 profile 的 `cordis.yml` 或补丁层中设置。
 
+## 升级与卸载
+
+```sh
+dsh plugin --profile web add dsh-tinyfish-search@latest   # 升级
+dsh plugin --profile web remove dsh-tinyfish-search        # 卸载
+```
+
+执行任一命令后重启 profile。
+
+## 结果与错误
+
+`results[]` 映射为 `WebSearchSource`，按 URL 去重，并按 `maxResults` 截断。`date` 与 `publishedAt` 都会写入 `publishedAt`；空字段会被省略。TinyFish 不返回长摘要或生成式答案，所以 `summary` 与 `content` 留空。
+
+| 错误码 | 触发时机 | 处理方法 |
+|---|---|---|
+| `WEB_PROVIDER_CREDENTIAL_MISSING` | 所有来源都没有密钥 | 设置 `TINYFISH_API_KEY`、通过凭据服务存入密钥，或设置字面量 `apiKey` |
+| `WEB_PROVIDER_ERROR` | HTTP 错误，或无法解析的响应体 | 检查密钥、端点和网络 |
+| `WEB_ABORTED` | 调用方取消了搜索 | 如仍需要可重试 |
+
 ## 指南
 
-[安装](docs/INSTALL.zh.md) · [配置](docs/CONFIG.zh.md) · [使用](docs/USAGE.zh.md) · [更新](docs/UPDATE.zh.md) · [卸载](docs/UNINSTALL.zh.md) · [更新日志](docs/CHANGELOG.zh.md)。每篇指南都有英文版。
+[配置](docs/CONFIG.zh.md) · [更新日志](docs/CHANGELOG.zh.md)。两篇都有英文版。
 
 ## 开发
 
