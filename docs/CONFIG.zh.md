@@ -2,7 +2,7 @@
 
 [英文](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/main/docs/CONFIG.md) | 中文
 
-当前插件版本：`0.25.0`。构建基线：DSH `0.2.3-alpha.4`（2026-12-05）；Node.js `^24.22.3 || >=26.13.1`。
+插件 `0.26.0`，已在 DSH `0.3.0-rc.2`（2026-12-14）验证。Node.js `^24.22.3 || >=26.13.1`。
 
 ## 配置字段
 
@@ -54,7 +54,7 @@ $env:TINYFISH_API_KEY = "sk-tinyfish-your-api-key"
 3. 启动环境：`launchEnvironmentOf(ctx).get(apiKeyEnv)`。
 4. `process.env[apiKeyEnv]`，用于宿主之外的独立运行。
 
-只要提供方带有解析器，即使尚未保存密钥，`available` 也为真。缺少密钥会在搜索阶段报 `WEB_PROVIDER_CREDENTIAL_MISSING`，并指出所配置的变量名。错误表见 [README](../README.zh.md#结果与错误)。
+只要提供方带有解析器，即使尚未保存密钥，`available()` 也为真。缺少密钥会在搜索阶段报 `WEB_PROVIDER_CREDENTIAL_MISSING`，并指出所配置的变量名。错误表见 [README](../README.zh.md#结果与错误)。
 
 ## 就绪判定（`ready()`）
 

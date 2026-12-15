@@ -2,7 +2,7 @@
 
 English | [Chinese](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/main/docs/CONFIG.zh.md)
 
-Current plugin version: `0.25.0`. Build baseline: DSH `0.2.3-alpha.4` (2026-12-05); Node.js `^24.22.3 || >=26.13.1`.
+Plugin `0.26.0`, verified on DSH `0.3.0-rc.2` (2026-12-14). Node.js `^24.22.3 || >=26.13.1`.
 
 ## Fields
 
@@ -54,7 +54,7 @@ Each search uses the first non-empty source in this order:
 3. The launch environment: `launchEnvironmentOf(ctx).get(apiKeyEnv)`.
 4. `process.env[apiKeyEnv]`, for standalone use outside the host.
 
-A provider with a resolver counts as `available` before a key is stored. A missing key surfaces at search time as `WEB_PROVIDER_CREDENTIAL_MISSING` and names the configured variable. See the [README](../README.md#result-and-errors) error table.
+A provider with a resolver counts as `available()` before a key is stored. A missing key surfaces at search time as `WEB_PROVIDER_CREDENTIAL_MISSING` and names the configured variable. See the [README](../README.md#result-and-errors) error table.
 
 ## Readiness (`ready()`)
 
