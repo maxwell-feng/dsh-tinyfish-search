@@ -60,7 +60,7 @@ dsh plugin --profile web remove dsh-tinyfish-search        # 卸载
 
 ## 结果与错误
 
-`results[]` 映射为 `WebSearchSource`，按 URL 去重，并按 `maxResults` 截断。`date` 或 `publishedAt` 任一存在时写入 `publishedAt`，空字段省略。TinyFish 不返回长摘要或生成式答案，`summary` 与 `content` 为空。
+`results[]` 映射为 `WebSearchSource`，按 URL 去重，并按 `maxResults` 截断。`publishedAt` 优先，缺失时回退到 `date`；空字段省略。TinyFish 不返回长摘要或生成式答案，`summary` 与 `content` 为空。
 
 | 错误码 | 触发时机 | 处理方法 |
 |---|---|---|
