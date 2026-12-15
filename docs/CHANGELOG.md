@@ -4,6 +4,28 @@ English | [Chinese](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/mai
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/) and [Semantic Versioning](https://semver.org/).
 
+## [0.26.0] - 2026-12-15
+
+DeepSeek Harness 0.3.0-rc.2 compatibility. Dependencies and docs only; API, configuration and search behavior are unchanged.
+
+### Changed
+
+- Updated every `@deepseek-ai/dsh-*` devDependency to `0.3.0-rc.2`.
+- Moved `@deepseek-ai/cordis` to `4.2.0` and `@deepseek-ai/schemastery` to `3.20.0`.
+- Widened the DSH range to `>=0.1.7-alpha.2 <0.4.0` in `engines.dsh` and the DSH peerDependencies.
+- Bumped `USER_AGENT` to `dsh-tinyfish-search/0.26.0`; test assertion updated.
+- Regenerated the lockfile and refreshed the workspace supply-chain exemptions.
+
+### Documentation
+
+- Updated current-version and DSH-baseline references to `0.26.0` / `0.3.0-rc.2`.
+- Tightened the English and Chinese guides and fixed the date fallback wording.
+
+### Verification
+
+- `pnpm typecheck`, `pnpm build` and `pnpm test` (24 tests) pass on DSH 0.3.0-rc.2.
+- `node scripts/check-docs-language.ts` passes.
+
 ## [0.25.0] - 2026-12-07
 
 **DeepSeek Harness 0.2.3-alpha.4 alignment** — dependency and documentation release. API, configuration and search behavior are unchanged.
@@ -636,6 +658,7 @@ Initial release
 - Only the seam's `query`/`maxResults` surface is exposed; TinyFish extras (`location`, `language`, `domain_type`, `recency_minutes`, etc.) are not forwarded yet.
 - Config is read once at plugin load; live-setting edits hot-reload the plugin (Cordis HMR) rather than being polled.
 
+[0.26.0]: https://github.com/maxwell-feng/dsh-tinyfish-search/releases/tag/v0.26.0
 [0.25.0]: https://github.com/maxwell-feng/dsh-tinyfish-search/releases/tag/v0.25.0
 [0.24.0]: https://github.com/maxwell-feng/dsh-tinyfish-search/releases/tag/v0.24.0
 [0.23.0]: https://github.com/maxwell-feng/dsh-tinyfish-search/releases/tag/v0.23.0

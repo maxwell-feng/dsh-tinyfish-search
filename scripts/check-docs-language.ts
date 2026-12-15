@@ -179,12 +179,12 @@ for (const file of files) {
   // one README outside the repository tree). Both are accepted; the target must
   // still name the twin.
   const targets = (line: string): string[] => [...line.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1].trim())
-  const names = (lane: string): boolean => {
-    const t = targets(lane)
+  const names = (line: string): boolean => {
+    const t = targets(line)
     return t.some((u) => u === zhName || u.replace(/\\/g, '/').endsWith(`/${zhName}`))
   }
-  const namesEn = (lane: string): boolean => {
-    const t = targets(lane)
+  const namesEn = (line: string): boolean => {
+    const t = targets(line)
     return t.some((u) => u === enName || u.replace(/\\/g, '/').endsWith(`/${enName}`))
   }
   const enSwitcher = head(path).find((l) => /English\s*\|\s*\[Chinese\]\(/.test(l))

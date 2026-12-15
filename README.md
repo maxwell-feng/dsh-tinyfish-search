@@ -13,14 +13,14 @@ Web search provider for [DeepSeek Harness](https://github.com/deepseek-ai/deepse
 
 ## Requirements
 
-- DSH with the `ctx.web` web seam, such as the `web` profile. Build baseline: `0.2.3-alpha.4` (2026-12-05). `engines.dsh`: `>=0.1.7-alpha.2 <0.3.0`.
+- DSH with the `ctx.web` seam, such as the `web` profile. Verified on DSH `0.3.0-rc.2` (2026-12-14); `engines.dsh` is `>=0.1.7-alpha.2 <0.4.0`.
 - Node.js `^24.22.3 || >=26.13.1`.
-- A [TinyFish API key](https://agent.tinyfish.ai/api-keys). Search is free regardless of wallet balance.
+- A [TinyFish API key](https://agent.tinyfish.ai/api-keys). Search is free at any wallet balance.
 
-DSH checks `engines.dsh` before loading the row. A host outside the range is refused with the exact requirement. To accept the risk:
+DSH checks `engines.dsh` before loading the plugin. A host outside the range is refused with the exact requirement. To accept the risk:
 
 ```sh
-dsh plugin --profile web allow-version dsh-tinyfish-search@0.25.0 --dsh-version <your-dsh-version> --accept-risk
+dsh plugin --profile web allow-version dsh-tinyfish-search@0.26.0 --dsh-version <your-dsh-version> --accept-risk
 ```
 
 ## Install
@@ -33,11 +33,11 @@ From a checkout or a locally built tarball (`npm pack` writes the `.tgz`):
 
 ```sh
 dsh plugin --profile web add ./dsh-tinyfish-search
-dsh plugin --profile web add ./dsh-tinyfish-search-0.25.0.tgz
+dsh plugin --profile web add ./dsh-tinyfish-search-0.26.0.tgz
 dsh plugin --profile web add github:maxwell-feng/dsh-tinyfish-search
 ```
 
-`--profile <name>` goes before `add`, `remove`, `update` and `allow-version`.
+Put `--profile <name>` before the subcommand (`add`, `remove`, `update`, `allow-version`).
 
 ## Configure
 
@@ -60,7 +60,7 @@ Restart the profile after either command.
 
 ## Result and errors
 
-`results[]` maps to `WebSearchSource`, deduplicated by URL and capped at `maxResults`. `date` and `publishedAt` both feed `publishedAt`; empty fields are omitted. TinyFish returns no long-form summary or generated answer, so `summary` and `content` stay empty.
+`results[]` maps to `WebSearchSource`, deduplicated by URL and capped at `maxResults`. A `date` or `publishedAt` value fills `publishedAt`; empty fields are omitted. TinyFish returns no long-form summary or generated answer, so `summary` and `content` stay empty.
 
 | Code | When | What to do |
 |---|---|---|
