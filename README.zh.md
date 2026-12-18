@@ -2,7 +2,7 @@
 
 [英文](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/main/README.md) | 中文
 
-[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）的网页搜索插件，把内置 `web_search` 工具接到 [TinyFish Search API](https://docs.tinyfish.ai/search-api)。每次搜索只发一个 GET 请求，不调用模型。
+[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）的网页搜索插件，把内置 `web_search` 工具接入 [TinyFish Search API](https://docs.tinyfish.ai/search-api)。每次搜索只发送一个 GET 请求，不调用模型。
 
 ## 功能
 
@@ -13,14 +13,14 @@
 
 ## 环境要求
 
-- 提供 `ctx.web` 服务的 DSH，例如 `web` profile。已在 DSH `0.3.0-rc.2`（2026-12-14）验证；`engines.dsh` 为 `>=0.1.7-alpha.2 <0.4.0`。
+- 带有 `ctx.web` 接口的 DSH，例如 `web` profile。已在 DSH `0.3.0-rc.4`（2026-12-17）验证；`engines.dsh` 为 `>=0.1.7-alpha.2 <0.4.0`。
 - Node.js `^24.22.3 || >=26.13.1`。
-- 一个 [TinyFish API key](https://agent.tinyfish.ai/api-keys)。搜索免费，与钱包余额无关。
+- 一个 [TinyFish API key](https://agent.tinyfish.ai/api-keys)。搜索免费，不受钱包余额影响。
 
 DSH 加载插件前会检查 `engines.dsh`。版本不在区间内的宿主会被拒绝，并给出确切的版本要求。确认接受风险后可执行：
 
 ```sh
-dsh plugin --profile web allow-version dsh-tinyfish-search@0.26.0 --dsh-version <your-dsh-version> --accept-risk
+dsh plugin --profile web allow-version dsh-tinyfish-search@0.27.0 --dsh-version <your-dsh-version> --accept-risk
 ```
 
 ## 安装
@@ -33,7 +33,7 @@ dsh plugin --profile web add dsh-tinyfish-search
 
 ```sh
 dsh plugin --profile web add ./dsh-tinyfish-search
-dsh plugin --profile web add ./dsh-tinyfish-search-0.26.0.tgz
+dsh plugin --profile web add ./dsh-tinyfish-search-0.27.0.tgz
 dsh plugin --profile web add github:maxwell-feng/dsh-tinyfish-search
 ```
 
@@ -47,7 +47,7 @@ dsh plugin --profile web add github:maxwell-feng/dsh-tinyfish-search
 export TINYFISH_API_KEY="your_api_key_here"
 ```
 
-Windows PowerShell 可用 `setx TINYFISH_API_KEY "your_api_key_here"` 在新终端中生效，或用 `$env:TINYFISH_API_KEY = "your_api_key_here"` 只对当前会话生效。其他字段（`apiKey`、`apiKeyEnv`、`baseURL`、`location`、`language`）可在 profile 的 `cordis.yml` 或补丁层中设置。
+在 Windows PowerShell 中，可用 `setx TINYFISH_API_KEY "your_api_key_here"` 让新终端生效，或用 `$env:TINYFISH_API_KEY = "your_api_key_here"` 只对当前会话生效。其他字段（`apiKey`、`apiKeyEnv`、`baseURL`、`location`、`language`）可在 profile 的 `cordis.yml` 或补丁层中设置。
 
 ## 升级与卸载
 
@@ -60,7 +60,7 @@ dsh plugin --profile web remove dsh-tinyfish-search        # 卸载
 
 ## 结果与错误
 
-`results[]` 映射为 `WebSearchSource`，按 URL 去重，并按 `maxResults` 截断。`publishedAt` 优先，缺失时回退到 `date`；空字段省略。TinyFish 不返回长摘要或生成式答案，`summary` 与 `content` 为空。
+`results[]` 映射为 `WebSearchSource`，按 URL 去重，并按 `maxResults` 截断。`publishedAt` 优先，缺失时回退到 `date`；空字段省略。TinyFish 不返回长篇摘要或生成式答案，`summary` 与 `content` 为空。
 
 | 错误码 | 触发时机 | 处理方法 |
 |---|---|---|
