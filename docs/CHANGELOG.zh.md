@@ -4,6 +4,27 @@
 
 本项目的所有重要版本演进记录均归档于此。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/)，并严格遵循 [语义化版本规范](https://semver.org/lang/zh-CN/)。
 
+## [0.27.0] - 2026-12-19
+
+适配 DeepSeek Harness 0.3.0-rc.4。仅更新依赖与文档，API、配置和搜索行为不变。
+
+### 变更
+
+- 全部 `@deepseek-ai/dsh-*` 开发依赖升至 `0.3.0-rc.4`。
+- `@deepseek-ai/cordis` 升至 `4.2.1`，`@deepseek-ai/schemastery` 升至 `3.20.1`。
+- `USER_AGENT` 更新为 `dsh-tinyfish-search/0.27.0`，测试断言同步更新。
+- 重新生成锁文件，并按新包集合刷新工作区供应链豁免。
+
+### 文档
+
+- 当前版本与 DSH 基线引用更新为 `0.27.0` / `0.3.0-rc.4`。
+- 精简中英文指南，修正文字与语序问题。
+
+### 验证
+
+- 在 DSH 0.3.0-rc.4 上，`pnpm typecheck`、`pnpm build` 与 `pnpm test`（24 项测试）均通过。
+- `node scripts/check-docs-language.ts` 通过。
+
 ## [0.26.0] - 2026-12-15
 
 适配 DeepSeek Harness 0.3.0-rc.2。仅更新依赖与文档，API、配置和搜索行为不变。
@@ -648,6 +669,7 @@
 - 目前只透出缝接口的 `query` / `maxResults`；TinyFish 的扩展参数（`location`、`language`、`domain_type`、`recency_minutes` 等）暂未透传。
 - 配置在插件加载时读取一次；运行中改动通过 Cordis HMR 热重载插件生效，而非轮询。
 
+[0.27.0]: https://github.com/maxwell-feng/dsh-tinyfish-search/releases/tag/v0.27.0
 [0.26.0]: https://github.com/maxwell-feng/dsh-tinyfish-search/releases/tag/v0.26.0
 [0.25.0]: https://github.com/maxwell-feng/dsh-tinyfish-search/releases/tag/v0.25.0
 [0.24.0]: https://github.com/maxwell-feng/dsh-tinyfish-search/releases/tag/v0.24.0
