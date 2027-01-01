@@ -31,8 +31,8 @@ test('bundle patch inserts the plugin row and routes the web seam to tinyfish', 
   assert.equal(webOverride.config.searchProvider, 'tinyfish', 'search provider must be routed to tinyfish')
   assert.equal(webOverride.config.fetchProvider, 'http', 'fetchProvider must be restated (wholesale replace)')
 
-  // DSH 0.2.2-rc.5 composes no searchProvider on the base `web` row; dsh-web
-  // selects per model route unless an id is set. The patch must add one.
+  // dsh-base composes no searchProvider on the `web` row; without an id dsh-web
+  // falls back to the DeepSeek Search API. The patch must add one.
   const baseWebRow = { id: 'web', name: '@deepseek-ai/dsh-web', config: { fetchProvider: 'http' } }
   const composedWeb = composeOverBase(baseWebRow, webOverride)
   assert.equal(composedWeb.config.searchProvider, 'tinyfish')

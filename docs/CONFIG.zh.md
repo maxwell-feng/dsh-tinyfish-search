@@ -2,11 +2,11 @@
 
 [英文](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/main/docs/CONFIG.md) | 中文
 
-插件 `0.27.0`，已在 DSH `0.3.0-rc.4`（2026-12-17）验证。Node.js `^24.22.3 || >=26.13.1`。
+插件 `0.28.0`，已在 DSH `0.4.1-alpha.2`（2027-01-01）验证。Node.js `^24.22.3 || >=26.13.1`。
 
 ## 配置字段
 
-`Config` 是 `@deepseek-ai/schemastery` 的 schema。宿主据此在 **插件 → TinyFish 网页搜索** 页面渲染 `dsh-tinyfish-search` 表单。五个字段都是可选的 `volatile` 字段。每次搜索开始时读取全部字段的一份快照，因此保存的修改会在下一次搜索时生效，无需重启。
+`Config` 是 `@deepseek-ai/schemastery` 的 schema。宿主据此在 **插件 → TinyFish 网页搜索** 页面渲染 `dsh-tinyfish-search` 表单。五个字段都是可选的 `volatile` 字段。每次搜索开始时读取全部字段的一份快照，保存的修改会在下一次搜索时生效，无需重启。
 
 | 字段 | 类型 | 默认值 | 角色 | 含义 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -63,7 +63,7 @@ DSH 0.2.2 为 `WebSearchProvider` 增加了可选的 `ready(llmProvider): Promis
 - 有字面量 `apiKey` 时立即就绪；否则运行一次解析器。
 - 解析出非空值即就绪；空字符串或没有值则未就绪。
 - 如果读取凭据存储时抛错，检查会返回 `false`，因为同一次读取也会让搜索失败。
-- 该检查只读取配置，不访问 TinyFish，也不校验密钥，因此密钥存在但错误时仍算就绪。
+- 该检查只读取配置，不访问 TinyFish，也不校验密钥；密钥存在但错误时仍算就绪。
 - TinyFish 在所有模型路由上使用同一密钥，所以 `llmProvider` 不影响结果。
 
 `available()` 决定 Web 服务能否选中该提供方。`ready()` 决定是否向模型提供该工具。没有配置凭据时，`available()` 因为存在解析器而返回 `true`，`ready()` 则返回 `false`，因此不会向模型提供 `web_search`，而不是每次调用都失败。

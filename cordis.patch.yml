@@ -7,11 +7,10 @@
 #     Its `config` mapping is the documented scaffolding: every field is
 #     optional and commented out, so the shipped defaults apply until a later
 #     layer (profile / home cordis.patch.yml / --patch) overrides this row by id.
-#  2. `web` — points ctx.web at this provider. Since DSH 0.2.2-rc.5 the
-#     dsh-base bundle sets no search provider on the `web` row; dsh-web then
-#     selects one from the model route (legacy Messages search on DeepSeek
-#     routes, the DeepSeek Search API elsewhere), so merely registering a
-#     provider would not send web_search to TinyFish. Setting
+#  2. `web` — points ctx.web at this provider. The dsh-base bundle sets no
+#     search provider on the `web` row; dsh-web then falls back to the DeepSeek
+#     Search API on every model route (DSH 0.4.1-alpha.1 and later), so merely
+#     registering a provider would not send web_search to TinyFish. Setting
 #     `searchProvider: tinyfish` pins this provider for every route. A bundle
 #     patch may override an earlier row by id, and it restates every key the
 #     row needs (config is replaced wholesale, never deep-merged). Later
