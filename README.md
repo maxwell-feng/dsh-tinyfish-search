@@ -20,7 +20,7 @@ Web search provider for [DeepSeek Harness](https://github.com/deepseek-ai/deepse
 DSH checks `engines.dsh` before loading the plugin and refuses a host outside the range. To accept the risk:
 
 ```sh
-dsh plugin --profile web allow-version dsh-tinyfish-search@0.28.0 --dsh-version <your-dsh-version> --accept-risk
+dsh plugin --profile web allow-version dsh-tinyfish-search@0.28.1 --dsh-version <your-dsh-version> --accept-risk
 ```
 
 ## Install
@@ -33,7 +33,7 @@ From a checkout or a locally built tarball (`npm pack` writes the `.tgz`):
 
 ```sh
 dsh plugin --profile web add ./dsh-tinyfish-search
-dsh plugin --profile web add ./dsh-tinyfish-search-0.28.0.tgz
+dsh plugin --profile web add ./dsh-tinyfish-search-0.28.1.tgz
 dsh plugin --profile web add github:maxwell-feng/dsh-tinyfish-search
 ```
 

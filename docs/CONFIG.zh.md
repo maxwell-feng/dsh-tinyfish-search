@@ -2,7 +2,7 @@
 
 [英文](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/main/docs/CONFIG.md) | 中文
 
-插件 `0.28.0`，已在 DSH `0.4.1-alpha.2`（2027-01-01）验证。Node.js `^24.22.3 || >=26.13.1`。
+插件 `0.28.1`，已在 DSH `0.4.1-alpha.2`（2027-01-01）验证。Node.js `^24.22.3 || >=26.13.1`。
 
 ## 配置字段
 

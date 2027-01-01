@@ -2,7 +2,7 @@
 
 English | [Chinese](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/main/docs/CONFIG.zh.md)
 
-Plugin `0.28.0`, verified on DSH `0.4.1-alpha.2` (2027-01-01). Node.js `^24.22.3 || >=26.13.1`.
+Plugin `0.28.1`, verified on DSH `0.4.1-alpha.2` (2027-01-01). Node.js `^24.22.3 || >=26.13.1`.
 
 ## Fields
 
