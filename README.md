@@ -13,14 +13,14 @@ Web search provider for [DeepSeek Harness](https://github.com/deepseek-ai/deepse
 
 ## Requirements
 
-- DSH with the `ctx.web` seam (for example, the `web` profile). Verified on DSH `0.3.0-rc.4` (2026-12-17); `engines.dsh` is `>=0.1.7-alpha.2 <0.4.0`.
+- DSH with the `ctx.web` seam (for example, the `web` profile). Verified on DSH `0.4.1-alpha.2` (2027-01-01); `engines.dsh` is `>=0.1.7-alpha.2 <0.5.0`.
 - Node.js `^24.22.3 || >=26.13.1`.
 - A [TinyFish API key](https://agent.tinyfish.ai/api-keys). Search is free, regardless of wallet balance.
 
-DSH checks `engines.dsh` before loading the plugin. A host outside the range is refused with the exact requirement. To accept the risk:
+DSH checks `engines.dsh` before loading the plugin and refuses a host outside the range. To accept the risk:
 
 ```sh
-dsh plugin --profile web allow-version dsh-tinyfish-search@0.27.0 --dsh-version <your-dsh-version> --accept-risk
+dsh plugin --profile web allow-version dsh-tinyfish-search@0.28.0 --dsh-version <your-dsh-version> --accept-risk
 ```
 
 ## Install
@@ -33,7 +33,7 @@ From a checkout or a locally built tarball (`npm pack` writes the `.tgz`):
 
 ```sh
 dsh plugin --profile web add ./dsh-tinyfish-search
-dsh plugin --profile web add ./dsh-tinyfish-search-0.27.0.tgz
+dsh plugin --profile web add ./dsh-tinyfish-search-0.28.0.tgz
 dsh plugin --profile web add github:maxwell-feng/dsh-tinyfish-search
 ```
 
@@ -47,7 +47,7 @@ Set the API key in the environment (recommended):
 export TINYFISH_API_KEY="your_api_key_here"
 ```
 
-On Windows PowerShell, use `setx TINYFISH_API_KEY "your_api_key_here"` for new terminals, or `$env:TINYFISH_API_KEY = "your_api_key_here"` for the current session. The other fields (`apiKey`, `apiKeyEnv`, `baseURL`, `location`, `language`) can be set in the profile `cordis.yml` or a patch layer.
+On Windows PowerShell, use `setx TINYFISH_API_KEY "your_api_key_here"` for new terminals, or `$env:TINYFISH_API_KEY = "your_api_key_here"` for the current session. The other fields (`apiKey`, `apiKeyEnv`, `baseURL`, `location`, `language`) go in the profile `cordis.yml` or a patch layer.
 
 ## Upgrade and uninstall
 
@@ -60,7 +60,7 @@ Restart the profile after either command.
 
 ## Result and errors
 
-`results[]` maps to `WebSearchSource`, deduplicated by URL and capped at `maxResults`. `publishedAt` is used when present and `date` is the fallback; empty fields are omitted. TinyFish returns neither a long-form summary nor a generated answer, so `summary` and `content` stay empty.
+`results[]` maps to `WebSearchSource`, deduplicated by URL and capped at `maxResults`. `publishedAt` falls back to `date`; empty fields are omitted. TinyFish returns no summary or generated answer, so `summary` and `content` stay empty.
 
 | Code | When | What to do |
 |---|---|---|

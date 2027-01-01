@@ -2,11 +2,11 @@
 
 English | [Chinese](https://github.com/maxwell-feng/dsh-tinyfish-search/blob/main/docs/CONFIG.zh.md)
 
-Plugin `0.27.0`, verified on DSH `0.3.0-rc.4` (2026-12-17). Node.js `^24.22.3 || >=26.13.1`.
+Plugin `0.28.0`, verified on DSH `0.4.1-alpha.2` (2027-01-01). Node.js `^24.22.3 || >=26.13.1`.
 
 ## Fields
 
-`Config` is a `@deepseek-ai/schemastery` schema. The Host uses it to render the `dsh-tinyfish-search` form on **Plugins → TinyFish web search**. All five fields are optional and volatile. Each search takes a snapshot of all fields when it starts, so a committed edit applies to the next search without a restart.
+`Config` is a `@deepseek-ai/schemastery` schema. The Host uses it to render the `dsh-tinyfish-search` form on **Plugins → TinyFish web search**. All five fields are optional and volatile. Each search snapshots every field when it starts, so a saved edit applies to the next search without a restart.
 
 | Field | Type | Default | Role | Meaning |
 | :--- | :--- | :--- | :--- | :--- |
@@ -61,9 +61,9 @@ A provider with a resolver is treated as available before a key is stored. A mis
 DSH 0.2.2 added the optional `ready(llmProvider): Promise<boolean>` method to `WebSearchProvider`. `dsh-tool-web` uses it to decide whether a model step gets `web_search`. `tinyfish` checks the credential chain above:
 
 - A literal `apiKey` is ready immediately. Otherwise the resolver runs once.
-- A non-empty resolved value means ready; an empty string or no value means not ready.
+- A non-empty resolved value means ready; an empty or missing value means not ready.
 - If a credential store throws while being read, the check returns `false`, because the search would fail on the same read.
-- The check reads configuration only. It never contacts TinyFish or validates the key, so a present but incorrect key still counts as ready.
+- The check reads configuration only: no TinyFish call and no key validation, so a present but wrong key still counts as ready.
 - TinyFish uses one key on every route, so `llmProvider` never changes the answer.
 
 `available()` decides whether the web service can select this provider. `ready()` decides whether the model is offered the tool. With no configured credential, `available()` returns `true` because a resolver exists, while `ready()` returns `false`, so `web_search` is withheld instead of failing on every call.
