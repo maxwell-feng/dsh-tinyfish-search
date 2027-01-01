@@ -20,7 +20,7 @@
 DSH 加载插件前会检查 `engines.dsh`，版本不在区间内的宿主会被拒绝。确认接受风险后可执行：
 
 ```sh
-dsh plugin --profile web allow-version dsh-tinyfish-search@0.28.0 --dsh-version <your-dsh-version> --accept-risk
+dsh plugin --profile web allow-version dsh-tinyfish-search@0.28.1 --dsh-version <your-dsh-version> --accept-risk
 ```
 
 ## 安装
@@ -33,7 +33,7 @@ dsh plugin --profile web add dsh-tinyfish-search
 
 ```sh
 dsh plugin --profile web add ./dsh-tinyfish-search
-dsh plugin --profile web add ./dsh-tinyfish-search-0.28.0.tgz
+dsh plugin --profile web add ./dsh-tinyfish-search-0.28.1.tgz
 dsh plugin --profile web add github:maxwell-feng/dsh-tinyfish-search
 ```
 
